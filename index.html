@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Untuk Kamu, alya 🌸</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Comic Sans MS', 'Chalkboard SE', cursive, sans-serif;
+            background: linear-gradient(145deg, #ffe6f0 0%, #ffe0f0 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 1rem;
+            margin: 0;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* latar belakang lucu: bintang + love */
+        .bg-emoji {
+            position: absolute;
+            font-size: 2rem;
+            user-select: none;
+            pointer-events: none;
+            opacity: 0.3;
+            animation: float 6s infinite ease-in-out;
+            z-index: 0;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(10deg); }
+            100% { transform: translateY(0px) rotate(0deg); }
+        }
+
+        .container {
+            background-color: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(8px);
+            border-radius: 60px 60px 60px 60px;
+            box-shadow: 0 25px 40px rgba(255, 105, 180, 0.3), 0 0 0 8px #fff9, 0 0 0 12px #ffb6c1;
+            max-width: 700px;
+            width: 100%;
+            padding: 2rem 2rem 2.5rem;
+            text-align: center;
+            border: 5px dashed #ff99cc;
+            position: relative;
+            z-index: 10;
+            transition: transform 0.2s;
+        }
+
+        .container:hover {
+            transform: scale(1.01);
+        }
+
+        h1 {
+            font-size: 3rem;
+            color: #d44e9e;
+            text-shadow: 4px 4px 0 #ffc0cb, 6px 6px 0 rgba(255, 20, 147, 0.2);
+            margin-bottom: 0.5rem;
+            letter-spacing: 2px;
+            word-wrap: break-word;
+            animation: blink 2s infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.8; text-shadow: 2px 2px 0 #ff69b4; }
+        }
+
+        .subtitle {
+            font-size: 1.7rem;
+            color: #b34180;
+            background: #fff0f5;
+            display: inline-block;
+            padding: 0.4rem 2rem;
+            border-radius: 100px;
+            box-shadow: inset -3px -3px 0 #fbb6ce, 0 10px 15px #f9b8d4;
+            margin-bottom: 2rem;
+            border: 3px solid white;
+            transform: rotate(-1deg);
+        }
+
+        .cat-box {
+            background: #fce4e8;
+            border-radius: 90px 90px 30px 30px;
+            padding: 2rem 1rem 1.5rem;
+            margin: 1.5rem 0;
+            border: 6px double #ffa0c5;
+            position: relative;
+            box-shadow: 0 15px 0 #d47a9e, 0 20px 20px rgba(0,0,0,0.1);
+        }
+
+        .cat-emoji {
+            font-size: 5rem;
+            line-height: 1;
+            filter: drop-shadow(0 8px 6px #e6a0c0);
+            transition: 0.2s;
+            cursor: pointer;
+            display: inline-block;
+        }
+
+        .cat-emoji:hover {
+            transform: scale(1.2) rotate(5deg);
+        }
+
+        .scratch-message {
+            background: white;
+            border-radius: 50px;
+            padding: 0.8rem 1.5rem;
+            font-size: 1.6rem;
+            font-weight: bold;
+            color: #a6326f;
+            display: inline-block;
+            margin: 1rem 0 0.5rem;
+            border: 4px dotted #ff90bc;
+            max-width: 90%;
+            box-shadow: 0 5px 0 #ffb7c5;
+        }
+
+        #clickMessage {
+            transition: all 0.3s ease;
+        }
+
+        .button-love {
+            background: #fb6f9c;
+            border: none;
+            font-size: 2rem;
+            padding: 0.7rem 2rem;
+            border-radius: 50px;
+            color: white;
+            font-weight: bold;
+            font-family: inherit;
+            cursor: pointer;
+            box-shadow: 0 10px 0 #b03b64, 0 5px 20px #ff98bb;
+            margin: 1.2rem 0.5rem 0.5rem;
+            transition: 0.08s linear;
+            border: 3px solid #ffe9f0;
+            transform: rotate(0deg);
+        }
+
+        .button-love:active {
+            transform: translateY(7px);
+            box-shadow: 0 3px 0 #b03b64, 0 5px 15px #ff98bb;
+        }
+
+        .button-love:hover {
+            background: #ff89b3;
+            box-shadow: 0 10px 0 #b0436a, 0 5px 20px #ffb0c9;
+        }
+
+        .fun-fact {
+            background: #e6c3da;
+            border-radius: 40px 40px 40px 0;
+            font-size: 1.7rem;
+            color: #3d1c33;
+            padding: 1rem 2rem;
+            margin-top: 2rem;
+            border: 4px solid white;
+            font-weight: 400;
+            word-break: break-word;
+            box-shadow: 10px 10px 0 #b3819b;
+            transition: 0.3s;
+        }
+
+        .fun-fact span {
+            background: #fee;
+            padding: 0.3rem 1rem;
+            border-radius: 30px;
+            display: inline-block;
+        }
+
+        .footer-love {
+            margin-top: 2rem;
+            font-size: 2.2rem;
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+            cursor: pointer;
+        }
+
+        .footer-love span {
+            transition: 0.2s;
+            display: inline-block;
+        }
+
+        .footer-love span:hover {
+            transform: scale(1.5) rotate(5deg);
+            filter: drop-shadow(0 0 8px hotpink);
+        }
+
+        #specialImg {
+            font-size: 4rem;
+            line-height: 1;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        #specialImg:active {
+            transform: scale(0.8);
+        }
+
+        /* responsif */
+        @media (max-width: 500px) {
+            h1 { font-size: 2.4rem; }
+            .subtitle { font-size: 1.4rem; }
+            .fun-fact { font-size: 1.4rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- background lucu random (love, bintang, unicorn) -->
+    <div class="bg-emoji" style="top: 5%; left: 3%;">🌸</div>
+    <div class="bg-emoji" style="top: 15%; right: 2%; animation-delay: 1s;">✨</div>
+    <div class="bg-emoji" style="bottom: 20%; left: 8%; animation-delay: 2s;">💖</div>
+    <div class="bg-emoji" style="bottom: 5%; right: 15%; animation-delay: 0.5s;">🐱</div>
+    <div class="bg-emoji" style="top: 30%; left: 20%;">🍭</div>
+    <div class="bg-emoji" style="top: 70%; right: 10%; animation-delay: 1.3s;">🌈</div>
+    <div class="bg-emoji" style="bottom: 40%; left: 25%;">🐶</div>
+    <div class="bg-emoji" style="top: 80%; left: 30%;">💫</div>
+
+    <!-- konten utama -->
+    <div class="container">
+        <h1>🐾 HOOOMAY SWEET! 🐾</h1>
+        <div class="subtitle">
+            ⭐ buat alya ⭐
+        </div>
+
+        <!-- kotak kucing interaktif -->
+        <div class="cat-box" id="catBox">
+            <div class="cat-emoji" id="catEmoji">😽</div>
+            <div class="scratch-message" id="clickMessage">
+                👇 coba uspel kucingnya! 👇
+            </div>
+            <div style="font-size: 1.8rem; margin-top: 10px; color: #ad5a7a;">
+                <span id="counterDisplay">🐾 0</span> uspel-an
+            </div>
+        </div>
+
+        <!-- tombol love dan kejutan -->
+        <button class="button-love" id="surpriseBtn">💥 KLIK AKU DONG 💥</button>
+        <button class="button-love" id="loveRainBtn">💗 HUJAN CINTA 💗</button>
+
+        <!-- fakta random lucu -->
+        <div class="fun-fact" id="funFactBox">
+            <span id="funFactText">🐣 Kamu manis banget hari ini!</span>
+        </div>
+
+        <!-- footer gemoy -->
+        <div class="footer-love">
+            <span>💕</span>
+            <span>🐻</span>
+            <span>🍰</span>
+            <span>🎈</span>
+            <span>💌</span>
+            <span>🐰</span>
+        </div>
+
+        <!-- gambar special (ubah-ubah) -->
+        <div id="specialImg" title="tebak aku">🦊</div>
+        <p style="color:#b34180; margin-top: 10px; font-size:1.3rem;">❤️ <em>yang alya, selalu senyum ya!</em> ❤️</p>
+    </div>
+
+    <script>
+        (function() {
+            // elemen2
+            const catEmoji = document.getElementById('catEmoji');
+            const clickMessage = document.getElementById('clickMessage');
+            const counterDisplay = document.getElementById('counterDisplay');
+            const surpriseBtn = document.getElementById('surpriseBtn');
+            const loveRainBtn = document.getElementById('loveRainBtn');
+            const funFactText = document.getElementById('funFactText');
+            const specialImg = document.getElementById('specialImg');
+            const container = document.querySelector('.container');
+            const footerSpans = document.querySelectorAll('.footer-love span');
+
+            // state
+            let catClickCount = 0;
+            const messages = [
+                "😻 meeeng! awww!",
+                "😽 kamu baunya wangi!",
+                "🐈 meong meong i love u",
+                "😸 punya kamu manis banget",
+                "😺 jangan diuspel terus, geli!",
+                "😾 ... eh becanda, uspel lagi dong",
+                "🙀 eh kebanyakan cinta!",
+                "😻 aku kucingnya kamu selamanya",
+                "💖 meonggggg"
+            ];
+
+            const facts = [
+                "🍭 Kamu 99% lebih manis dari permen",
+                "🐣 Hari ini kamu lebih bersinar dari matahari",
+                "✨ Aku suka semuanya tentang kamu",
+                "🍰 Kamu kue bolu kesukaanku",
+                "🐻 pelukanku bisa hangatkan kamu sekarang",
+                "🎈 tinggi badanku cinta padamu tak terbatas",
+                "💌 setiap detik bersamamu itu hadiah",
+                "🐰 hop hop, kamu lucu banget",
+                "🌸 bibir kamu kelopak mawar",
+                "⭐ bintang jatuh, tapi aku jatuh ke kamu"
+            ];
+
+            const emojiList = ['🐣','🦊','🐻‍❄️','🐼','🐨','🦁','🐮','🐸','🐧','🐤','🐌','🐝','🐙','🦄','🐽','💖','🧸','🍪','🥟'];
+
+            // update counter & message tiap diklik kucing
+            function handleCatClick() {
+                catClickCount++;
+                counterDisplay.innerText = `🐾 ${catClickCount}`;
+
+                // random message
+                const randomIdx = Math.floor(Math.random() * messages.length);
+                clickMessage.innerText = messages[randomIdx];
+
+                // efek tambahan ganti emoji kucing (senang / variasi)
+                const catEmojis = ['😽','😻','😺','😸','🙀','😼','😿','😾','🐈','🐅'];
+                const randCat = Math.floor(Math.random() * catEmojis.length);
+                catEmoji.innerText = catEmojis[randCat];
+
+                // kalau klik 10 kali muncul kejutan love
+                if (catClickCount % 10 === 0) {
+                    createFloatingLove(15);
+                    // ganti latar container dikit
+                    container.style.backgroundColor = 'rgba(255, 230, 240, 0.9)';
+                    setTimeout(() => {
+                        container.style.backgroundColor = 'rgba(255, 255, 255, 0.7)';
+                    }, 400);
+                }
+            }
+
+            catEmoji.addEventListener('click', handleCatClick);
+
+            // tombol surprise: mengubah banyak hal random
+            surpriseBtn.addEventListener('click', function() {
+                // 1. ganti fakta random
+                const randomFact = facts[Math.floor(Math.random() * facts.length)];
+                funFactText.innerText = randomFact;
+
+                // 2. ganti gambar specialImg
+                const randomEmoji = emojiList[Math.floor(Math.random() * emojiList.length)];
+                specialImg.innerText = randomEmoji;
+
+                // 3. bikin love beterbangan
+                createFloatingLove(9);
+
+                // 4. ganti warna border container
+                const colors = ['#ffb6c1', '#fbb', '#fcc', '#ffc0cb', '#e6c3da', '#c1f0c1', '#b2e0fa'];
+                container.style.borderColor = colors[Math.floor(Math.random() * colors.length)];
+
+                // 5. subtitle lucu
+                const subtitle = document.querySelector('.subtitle');
+                const texts = ['🤪 surprise!!!','💕 ciee lagi dikasih kejutan','🌈 seneng kan?','🥰 love u','🍭 happy day!'];
+                subtitle.innerText = texts[Math.floor(Math.random() * texts.length)];
+
+                // 6. ubah sedikit pesan kucing
+                clickMessage.innerText = "😻 waaah ada kejutan!";
+            });
+
+            // tombol hujan cinta
+            loveRainBtn.addEventListener('click', function() {
+                createFloatingLove(30);  // hujan lebih deras
+                // tambah semua footer love bergoyang
+                footerSpans.forEach((span, index) => {
+                    span.style.transform = `rotate(${index * 30}deg) scale(1.8)`;
+                    setTimeout(() => {
+                        span.style.transform = 'none';
+                    }, 600);
+                });
+                // ganti fakta jadi spesial
+                funFactText.innerText = "💗💗💗 CINTA TUMPAH RUAH 💗💗💗";
+                // getar dikit
+                container.style.animation = 'shake 0.2s 3';
+                setTimeout(() => {
+                    container.style.animation = '';
+                }, 600);
+            });
+
+            // fungsi bikin love / elemen lucu floating
+            function createFloatingLove(count = 8) {
+                for (let i = 0; i < count; i++) {
+                    const love = document.createElement('div');
+                    love.innerText = getRandomLoveSymbol();
+                    love.style.position = 'fixed';
+                    love.style.left = Math.random() * 100 + '%';
+                    love.style.top = (70 + Math.random() * 20) + '%'; // dari tengah bawah
+                    love.style.fontSize = (1.5 + Math.random() * 3) + 'rem';
+                    love.style.pointerEvents = 'none';
+                    love.style.zIndex = 9999;
+                    love.style.opacity = 0.8 + Math.random() * 0.2;
+                    love.style.filter = 'drop-shadow(0 0 5px hotpink)';
+                    love.style.transition = 'all 2s ease-out';
+                    love.style.willChange = 'transform, opacity';
+                    document.body.appendChild(love);
+
+                    // arah random
+                    const deltaX = (Math.random() - 0.5) * 200;
+                    const deltaY = -150 - Math.random() * 200; // naik ke atas
+
+                    setTimeout(() => {
+                        love.style.transform = `translate(${deltaX}px, ${deltaY}px) rotate(${Math.random()*360}deg)`;
+                        love.style.opacity = '0';
+                    }, 20);
+
+                    // hapus dari dom setelah 2.5s
+                    setTimeout(() => {
+                        if (love.parentNode) love.remove();
+                    }, 2500);
+                }
+            }
+
+            function getRandomLoveSymbol() {
+                const symbols = ['❤️', '🧡', '💛', '💚', '💙', '💜', '🖤', '🤍', '🤎', '💔', '💗', '💖', '💘', '💝', '💞', '🐾', '🌸', '⭐', '🍰', '🎈'];
+                return symbols[Math.floor(Math.random() * symbols.length)];
+            }
+
+            // tambah efek footer: setiap span di klik muncul love
+            footerSpans.forEach(span => {
+                span.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    createFloatingLove(4);
+                    const original = this.innerText;
+                    this.innerText = '💕';
+                    setTimeout(() => {
+                        this.innerText = original;
+                    }, 300);
+                });
+            });
+
+            // specialImg bisa diklik juga ganti dirinya sendiri + fakta
+            specialImg.addEventListener('click', function() {
+                const newEmoji = emojiList[Math.floor(Math.random() * emojiList.length)];
+                this.innerText = newEmoji;
+                funFactText.innerText = facts[Math.floor(Math.random() * facts.length)];
+                createFloatingLove(5);
+                // ubah warna latar cat-box
+                document.querySelector('.cat-box').style.backgroundColor = '#ffe0f5';
+                setTimeout(() => {
+                    document.querySelector('.cat-box').style.backgroundColor = '#fce4e8';
+                }, 400);
+            });
+
+            // tambahkan efek hover lucu ke judul
+            const h1 = document.querySelector('h1');
+            h1.addEventListener('mouseenter', () => {
+                h1.innerText = '🐈‍⬛ HOOOOOMAYYYYY 🐈‍⬛';
+            });
+            h1.addEventListener('mouseleave', () => {
+                h1.innerText = '🐾 HOOOMAY SWEET! 🐾';
+            });
+
+            // inline keyframe shake (tambahan)
+            const styleSheet = document.createElement("style");
+            styleSheet.innerText = `
+                @keyframes shake {
+                    0% { transform: translate(1px, 1px); }
+                    25% { transform: translate(-2px, 0px); }
+                    50% { transform: translate(2px, -1px); }
+                    75% { transform: translate(-1px, 2px); }
+                    100% { transform: translate(0, 0); }
+                }
+            `;
+            document.head.appendChild(styleSheet);
+
+            // inisialisasi footer dikit
+            console.log("web cinta siap! 😻");
+        })();
+    </script>
+</body>
+</html>
